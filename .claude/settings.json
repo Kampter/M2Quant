@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python*)",
+      "Bash(pip install*)",
+      "Bash(cd *)",
+      "Read(*)",
+      "Write(data/*)",
+      "Write(reports/*)"
+    ]
+  },
+  "env": {
+    "PYTHONPATH": "${workspaceFolder}/src"
+  }
+}

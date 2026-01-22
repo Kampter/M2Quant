@@ -1,0 +1,20 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+
+# Data & Cache
+data/
+reports/
+
+# Sensitive Config
+config/api_keys.json
+
+# Claude Code Local Settings
+.claude/settings.local.json
+
+# OS
+.DS_Store

@@ -1,0 +1,9 @@
+{
+  "zscore_window": 60,
+  "buy_threshold": -1.5,
+  "sell_threshold": 1.5,
+  "strong_buy_threshold": -2.0,
+  "strong_sell_threshold": 2.0,
+  "momentum_window": 20,
+  "deviation_threshold": 1.0
+}
