@@ -1,0 +1,39 @@
+{
+  "name": "m2quant",
+  "version": "1.1.0",
+  "description": "Global liquidity quantitative analysis skills for Claude Code",
+  "author": "Kampter",
+  "repository": "https://github.com/Kampter/M2Quant",
+  "skills": [
+    {
+      "name": "m2quant",
+      "path": "skills/m2quant",
+      "description": "Main orchestration - run /m2quant for full analysis"
+    },
+    {
+      "name": "fetch-liquidity",
+      "path": "skills/fetch-liquidity",
+      "description": "Fetch FRED liquidity data (internal)"
+    },
+    {
+      "name": "fetch-prices",
+      "path": "skills/fetch-prices",
+      "description": "Fetch Yahoo Finance prices (internal)"
+    },
+    {
+      "name": "calculate-factors",
+      "path": "skills/calculate-factors",
+      "description": "Calculate quantitative factors (internal)"
+    },
+    {
+      "name": "generate-signals",
+      "path": "skills/generate-signals",
+      "description": "Generate trading signals (internal)"
+    },
+    {
+      "name": "generate-report",
+      "path": "skills/generate-report",
+      "description": "Generate analysis report (internal)"
+    }
+  ]
+}

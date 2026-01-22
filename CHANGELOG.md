@@ -5,6 +5,19 @@ All notable changes to M2Quant will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-01-22
+
+### Added
+- npm package distribution via `@m2quant/claude-skill`
+- Auto-installation script (`bin/install.js`) for Claude Code, Cursor, Codex agents
+- Cross-platform skill installation support
+
+### Fixed
+- Fixed npm bin path configuration (removed invalid `./` prefix)
+
+### Changed
+- Skills are now installable via `npm install @m2quant/claude-skill`
+
 ## [1.1.0] - 2026-01-22
 
 ### Added
@@ -60,5 +73,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Weighted signal composition (Regime 50%, Threshold 30%, Momentum 20%)
 - Confidence and position sizing calculations
 
+[1.2.0]: https://github.com/Kampter/M2Quant/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Kampter/M2Quant/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Kampter/M2Quant/releases/tag/v1.0.0

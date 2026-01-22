@@ -1,0 +1,36 @@
+# Development
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Data and reports
+data/
+reports/
+
+# IDE
+.vscode/
+.idea/
+
+# Git
+.git/
+.gitignore
+
+# Claude config (user-specific)
+.claude/
+
+# Source code (not needed for skill installation)
+src/
+scripts/
+config/
+
+# Tests
+tests/
+
+# Documentation build
+docs/
+
+# Misc
+*.log
+.DS_Store
+CHANGELOG.md

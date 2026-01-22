@@ -1,6 +1,6 @@
 # M2Quant
 
-[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/Kampter/M2Quant/releases)
+[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](https://github.com/Kampter/M2Quant/releases)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10+-yellow.svg)](https://python.org)
 
@@ -19,25 +19,36 @@ M2Quant is a quantitative analysis system that tracks global liquidity indicator
 - **Professional Reports**: Clean, formatted output for analysis review
 - **Standalone Runner**: Execute analysis without Claude Code CLI
 
-## What's New in v1.1.0
+## What's New in v1.2.0
 
-- **Optimized Skills Structure**: Following Claude Code best practices with YAML frontmatter
-- **Context Isolation**: Data fetching skills use `context: fork` for better performance
-- **Modular Documentation**: Methodology moved to `reference.md` for lazy loading
-- **Standalone Script**: New `scripts/run_analysis.py` for direct execution
-- **Portable Paths**: Removed hardcoded paths for cross-machine compatibility
+- **npm Distribution**: Install via `npm install @m2quant/claude-skill`
+- **skills.sh Integration**: One-click installation at [skills.sh](https://skills.sh)
+- **Cross-Platform Support**: Auto-installs to Claude Code, Cursor, and Codex agents
 
 See [CHANGELOG.md](CHANGELOG.md) for full details.
 
 ## Installation
 
-### Prerequisites
+### Option 1: One-Click Install (Recommended)
 
+Visit [skills.sh](https://skills.sh) and search for `m2quant`.
+
+### Option 2: npm Install
+
+```bash
+npm install @m2quant/claude-skill
+```
+
+The skill will be automatically installed to your AI agent's skill directory.
+
+### Option 3: Manual Setup
+
+**Prerequisites:**
 - Python 3.10+
 - [Claude Code](https://github.com/anthropics/claude-code) CLI (optional, for skill usage)
 - FRED API key (free from [FRED](https://fred.stlouisfed.org/docs/api/api_key.html))
 
-### Setup
+**Steps:**
 
 1. Clone the repository:
 ```bash
@@ -149,7 +160,7 @@ M2Quant/
 │   ├── generate-signals/
 │   └── generate-report/
 ├── src/                  # Python modules
-│   ├── __init__.py       # Version: 1.1.0
+│   ├── __init__.py       # Version: 1.2.0
 │   ├── data_fetcher.py
 │   ├── factor_engine.py
 │   ├── signal_generator.py

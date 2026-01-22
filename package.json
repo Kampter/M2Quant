@@ -1,0 +1,46 @@
+{
+  "name": "@m2quant/claude-skill",
+  "version": "1.2.0",
+  "description": "Global liquidity quantitative analysis skill for Claude Code - generates trading signals for Gold, Nasdaq, BTC based on Fed liquidity indicators",
+  "main": "bin/install.js",
+  "bin": {
+    "m2quant-skill": "bin/install.js"
+  },
+  "scripts": {
+    "postinstall": "node bin/install.js install",
+    "preuninstall": "node bin/install.js uninstall"
+  },
+  "files": [
+    "skills/",
+    "bin/",
+    "skills.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "claude-code",
+    "claude",
+    "skill",
+    "agent-skill",
+    "quantitative-analysis",
+    "liquidity",
+    "trading",
+    "fed",
+    "bitcoin",
+    "nasdaq",
+    "gold"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kampter/M2Quant.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Kampter/M2Quant/issues"
+  },
+  "homepage": "https://github.com/Kampter/M2Quant#readme",
+  "author": "Kampter <psbswsg@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
