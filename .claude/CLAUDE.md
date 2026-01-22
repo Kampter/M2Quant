@@ -66,3 +66,30 @@ M2Quant/
 - Liquidity data: Daily updates
 - Asset prices: Real-time fetching
 - Analysis reports: On-demand generation
+
+## Skill Usage
+
+| Command | Context Cost | Use When |
+|---------|--------------|----------|
+| `/m2quant` | High | Full analysis needed |
+| `/m2quant liquidity` | Low | Quick liquidity check |
+| `/m2quant signal` | Medium | Just need trading signals |
+| `/m2quant report` | High | Same as `/m2quant` |
+
+### Internal Skills (not user-invocable)
+
+| Skill | Purpose | Context |
+|-------|---------|---------|
+| `fetch-liquidity` | Get FRED data | Forked |
+| `fetch-prices` | Get Yahoo Finance data | Forked |
+| `calculate-factors` | Compute factors | Main |
+| `generate-signals` | Generate signals | Main |
+| `generate-report` | Format report | Main |
+
+### Standalone Script
+
+For direct execution without Claude Code:
+```bash
+python scripts/run_analysis.py [mode]
+```
+Modes: `full`, `liquidity`, `signal`

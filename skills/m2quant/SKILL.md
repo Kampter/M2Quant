@@ -1,106 +1,52 @@
+---
+name: m2quant
+description: Global liquidity quantitative analysis - generates trading signals for Gold, Nasdaq, BTC based on Fed liquidity indicators
+disable-model-invocation: true
+allowed-tools: Bash, Read, Task
+---
+
 # M2Quant - Global Liquidity Analysis
 
-The main entry point for M2Quant analysis. This skill orchestrates the complete liquidity analysis pipeline.
+Run quantitative analysis based on global liquidity indicators.
 
 ## Commands
 
-- `/m2quant` - Run full analysis and generate comprehensive report
-- `/m2quant liquidity` - Display current liquidity conditions only
-- `/m2quant signal` - Display trading signals only
-- `/m2quant report` - Generate and display full analysis report
+| Command | Description |
+|---------|-------------|
+| `/m2quant` | Full analysis pipeline |
+| `/m2quant liquidity` | Liquidity data only |
+| `/m2quant signal` | Trading signals only |
+| `/m2quant report` | Complete report (same as `/m2quant`) |
+
+## Quick Start
+
+Run analysis using the standalone script:
+
+```bash
+cd $PWD && source venv/bin/activate 2>/dev/null || true && python scripts/run_analysis.py [mode]
+```
+
+Modes: `full` (default), `liquidity`, `signal`
 
 ## Workflow
 
-When the user invokes `/m2quant`:
+1. **Parallel Data Fetching**: Launch subagents for FRED liquidity data and Yahoo Finance prices
+2. **Factor Calculation**: Compute Z-scores, YoY changes, scissors factor, deviation
+3. **Signal Generation**: Apply quadrant decision matrix
+4. **Report Output**: Display professional analysis report
 
-1. **Parallel Data Fetching**: Launch two subagents in parallel:
-   - Subagent 1: Fetch liquidity data (WALCL, TGA, RRP, M2)
-   - Subagent 2: Fetch asset prices (Gold, Nasdaq, BTC)
+## Subagent Usage
 
-2. **Sequential Processing**: After data is fetched:
-   - Calculate factors (Z-scores, YoY changes, scissors, deviation)
-   - Generate trading signals based on quadrant decision matrix
+For optimal performance, fetch data in parallel using Task tool:
 
-3. **Report Generation**: Output a professional analysis report
-
-## Implementation
-
-### Full Analysis (`/m2quant` or `/m2quant report`)
-
-```python
-import sys
-sys.path.insert(0, '/Users/wangzizheng/Desktop/M2Quant/src')
-
-from data_fetcher import GlobalLiquidityFetcher
-from factor_engine import FactorEngine
-from signal_generator import SignalGenerator
-from report_generator import ReportGenerator
-
-# Initialize components
-fetcher = GlobalLiquidityFetcher()
-factor_engine = FactorEngine()
-signal_gen = SignalGenerator()
-report_gen = ReportGenerator()
-
-# Fetch data
-data = fetcher.get_all_data()
-liquidity_df = data['liquidity']
-prices_df = data['prices']
-
-# Calculate factors
-factors = factor_engine.compute_all_factors(liquidity_df, prices_df)
-
-# Generate signals
-signals = signal_gen.generate_all_signals(factors)
-
-# Generate report
-report = report_gen.generate_full_report(liquidity_df, prices_df, factors, signals)
-print(report)
+```
+Task: fetch-liquidity (FRED data)
+Task: fetch-prices (Yahoo Finance)
 ```
 
-### Liquidity Only (`/m2quant liquidity`)
+Wait for both, then proceed with analysis.
 
-```python
-import sys
-sys.path.insert(0, '/Users/wangzizheng/Desktop/M2Quant/src')
+## References
 
-from data_fetcher import GlobalLiquidityFetcher
-from factor_engine import FactorEngine
-from report_generator import ReportGenerator
-
-fetcher = GlobalLiquidityFetcher()
-factor_engine = FactorEngine()
-report_gen = ReportGenerator()
-
-liquidity_df = fetcher.get_us_liquidity()
-factors = {'liquidity_factors': factor_engine.compute_all_factors(liquidity_df, pd.DataFrame()).get('liquidity_factors')}
-
-print(report_gen.generate_liquidity_detail(liquidity_df, factors))
-```
-
-### Signals Only (`/m2quant signal`)
-
-Run the full analysis but only output the recommendations section.
-
-## Subagent Parallelization
-
-For optimal performance, fetch liquidity and price data in parallel using the Task tool:
-
-1. Launch `fetch-liquidity` subagent for FRED data
-2. Launch `fetch-prices` subagent for Yahoo Finance data
-3. Wait for both to complete
-4. Proceed with factor calculation and signal generation
-
-## Output Format
-
-Reports are displayed directly in the terminal with professional formatting:
-- Box-drawing characters for structure
-- Clear section headers
-- Tabulated data
-- Color-coded signals (when supported)
-
-## Error Handling
-
-- If FRED API fails: Use cached data if available, otherwise report error
-- If Yahoo Finance fails: Skip affected asset, continue with available data
-- Always provide partial results rather than complete failure
+- [Methodology & Formulas](reference.md)
+- [Sample Report Format](examples/sample-report.md)
