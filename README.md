@@ -1,5 +1,9 @@
 # M2Quant
 
+[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/Kampter/M2Quant/releases)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10+-yellow.svg)](https://python.org)
+
 A Claude Code Skill for Global Liquidity Quantitative Analysis.
 
 ## Overview
@@ -13,13 +17,24 @@ M2Quant is a quantitative analysis system that tracks global liquidity indicator
 - **Scissors Factor**: Proprietary metric comparing liquidity growth vs asset price growth
 - **Trading Signals**: Generates Buy/Hold/Sell recommendations based on quadrant analysis
 - **Professional Reports**: Clean, formatted output for analysis review
+- **Standalone Runner**: Execute analysis without Claude Code CLI
+
+## What's New in v1.1.0
+
+- **Optimized Skills Structure**: Following Claude Code best practices with YAML frontmatter
+- **Context Isolation**: Data fetching skills use `context: fork` for better performance
+- **Modular Documentation**: Methodology moved to `reference.md` for lazy loading
+- **Standalone Script**: New `scripts/run_analysis.py` for direct execution
+- **Portable Paths**: Removed hardcoded paths for cross-machine compatibility
+
+See [CHANGELOG.md](CHANGELOG.md) for full details.
 
 ## Installation
 
 ### Prerequisites
 
 - Python 3.10+
-- [Claude Code](https://github.com/anthropics/claude-code) CLI
+- [Claude Code](https://github.com/anthropics/claude-code) CLI (optional, for skill usage)
 - FRED API key (free from [FRED](https://fred.stlouisfed.org/docs/api/api_key.html))
 
 ### Setup
@@ -49,7 +64,7 @@ cp config/api_keys.example.json config/api_keys.json
 
 ## Usage
 
-Run M2Quant through Claude Code:
+### Via Claude Code Skills
 
 ```bash
 # Full analysis with detailed report
@@ -63,6 +78,21 @@ claude /m2quant signal
 
 # Generate complete report
 claude /m2quant report
+```
+
+### Via Standalone Script
+
+Run analysis directly without Claude Code:
+
+```bash
+# Full analysis (default)
+python scripts/run_analysis.py
+
+# Liquidity data only
+python scripts/run_analysis.py liquidity
+
+# Trading signals only
+python scripts/run_analysis.py signal
 ```
 
 ## Data Sources
@@ -96,26 +126,39 @@ Scissors = Liquidity_YoY% - Asset_Price_YoY%
 
 The scissors factor measures the divergence between liquidity growth and asset price appreciation, helping identify over/undervalued conditions.
 
+### Signal Generation
+
+Signals are generated using a weighted composite:
+- **Regime Signal (50%)**: Based on liquidity regime and scissors factor
+- **Threshold Signal (30%)**: Based on deviation from liquidity-implied value
+- **Momentum Signal (20%)**: Based on liquidity vs price momentum divergence
+
 ## Project Structure
 
 ```
 M2Quant/
-├── .claude/         # Claude Code configuration
-├── skills/          # Claude Code Skills
-│   ├── m2quant/     # Main orchestration skill
-│   ├── fetch-liquidity/
-│   ├── fetch-prices/
+├── .claude/              # Claude Code configuration
+├── skills/               # Claude Code Skills
+│   ├── m2quant/          # Main orchestration skill
+│   │   ├── SKILL.md      # Skill definition with frontmatter
+│   │   ├── reference.md  # Methodology documentation
+│   │   └── examples/     # Example outputs
+│   ├── fetch-liquidity/  # FRED data fetching
+│   ├── fetch-prices/     # Yahoo Finance fetching
 │   ├── calculate-factors/
 │   ├── generate-signals/
 │   └── generate-report/
-├── src/             # Python modules
+├── src/                  # Python modules
+│   ├── __init__.py       # Version: 1.1.0
 │   ├── data_fetcher.py
 │   ├── factor_engine.py
 │   ├── signal_generator.py
 │   └── report_generator.py
-├── config/          # Configuration files
-├── data/            # Data cache (gitignored)
-└── reports/         # Generated reports (gitignored)
+├── scripts/              # Standalone scripts
+│   └── run_analysis.py   # Direct execution runner
+├── config/               # Configuration files
+├── data/                 # Data cache (gitignored)
+└── reports/              # Generated reports (gitignored)
 ```
 
 ## Configuration
@@ -128,11 +171,36 @@ M2Quant/
 ```
 
 ### Signal Thresholds (`config/thresholds.json`)
-Customize signal generation thresholds for your trading strategy.
+```json
+{
+  "buy_threshold": -1.5,
+  "sell_threshold": 1.5,
+  "strong_buy_threshold": -2.0,
+  "strong_sell_threshold": 2.0,
+  "zscore_window": 60,
+  "momentum_window": 20
+}
+```
+
+## Skill Context Costs
+
+| Command | Context Cost | Use When |
+|---------|--------------|----------|
+| `/m2quant` | High | Full analysis needed |
+| `/m2quant liquidity` | Low | Quick liquidity check |
+| `/m2quant signal` | Medium | Just need trading signals |
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## License
 
-MIT License
+MIT License - see [LICENSE](LICENSE) for details.
+
+## Disclaimer
+
+This analysis is for informational purposes only. Not financial advice. Past performance does not guarantee future results.
 
 ## Author
 

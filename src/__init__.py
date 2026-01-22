@@ -10,7 +10,7 @@ from .factor_engine import FactorEngine
 from .signal_generator import SignalGenerator
 from .report_generator import ReportGenerator
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 __all__ = [
     "GlobalLiquidityFetcher",
     "FactorEngine",
